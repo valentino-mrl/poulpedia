@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Poulpédia</title>
+<meta name="description" content="La culture générale, une plongée par jour.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="polices.css">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Poulpédia">
+<meta name="theme-color" content="#0b7f8c">
+</head><body>
+<div id="app"><p class="boot">Poulpédia remonte à la surface…</p></div>
+<div id="play" hidden></div>
+<script src="questions-1.js"></script>
+<script src="questions-2.js"></script>
+<script src="questions-3.js"></script>
+<script src="questions-4.js"></script>
+<script src="questions-5.js"></script>
+<script src="questions-6.js"></script>
+<script src="collections.js"></script>
+<script src="drapeaux.js"></script>
+<script src="pays-1.js"></script>
+<script src="pays-2.js"></script>
+<script src="pays-3.js"></script>
+<script src="engine.js"></script>
+<script src="art.js"></script>
+<script src="app.js"></script>
+<script>
+if('serviceWorker' in navigator&&location.protocol!='file:')navigator.serviceWorker.register('sw.js');
+navigator.storage?.persist?.();
+</script>
+</body></html>

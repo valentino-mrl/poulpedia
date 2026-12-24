@@ -1,2 +1,33 @@
-# poulpedia
-Poulpédia : la culture générale, une plongée par jour. Appli web installable et hors ligne.
+# Poulpédia
+
+La culture générale, une plongée par jour. Appli web installable, qui marche hors ligne : aucun serveur, aucune base de données, aucune clé.
+
+**Jouer : https://valentino-mrl.github.io/poulpedia/**
+
+## Installer
+
+- **iPhone** : ouvrir l'adresse dans Safari, Partager, « Sur l'écran d'accueil ».
+- **Android** : ouvrir l'adresse dans Chrome, menu, « Installer l'application ».
+- **Ordinateur** : icône d'installation dans la barre d'adresse de Chrome ou Edge. Safari : Fichier, « Ajouter au Dock ».
+
+La progression reste dans l'appareil. Profil > Sauvegarde permet de la copier vers un autre.
+
+## Ajouter des questions
+
+Dans l'appli : Défis > Mes questions. Une par une, ou en collant une liste :
+
+    question | bonne | mauvaise | mauvaise | mauvaise | explication
+
+## Modifier le code
+
+- Leçons : `questions-1.js` à `questions-6.js`. Collections, dates et airs : `collections.js`.
+- Ajouter toujours **à la fin** des listes : la progression est rangée par position.
+- À chaque envoi sur `main`, une action GitHub refait `drapeaux.js`, `polices/`, `icons/` et `sw.js`. À la main : `cd outils && npm install && npm run preparer`.
+
+## Crédits
+
+Pays : world-countries (ODbL). Drapeaux : flag-icons (MIT). Carte : Natural Earth, via world-atlas. Polices : Baloo 2 et Figtree (OFL). Photos : Wikipédia, chargées au moment de jouer.
+
+## Droits
+
+© 2026 Valentino Merlo Intilla. Tous droits réservés pour le code, les textes, les questions et les dessins, hors ressources citées ci-dessus.

@@ -1,0 +1,27 @@
+name: Préparer l'appli
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ['README.md']
+permissions:
+  contents: write
+jobs:
+  preparer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+        working-directory: outils
+      - run: node preparer.cjs
+        working-directory: outils
+      - name: Enregistrer les fichiers fabriqués
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add drapeaux.js polices polices.css icons sw.js
+          git diff --cached --quiet || git commit -m "Drapeaux, polices, icônes et mode hors ligne"
+          git push
