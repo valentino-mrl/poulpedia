@@ -6,6 +6,7 @@ on:
     paths-ignore: ['README.md']
 permissions:
   contents: write
+  pages: write
 jobs:
   preparer:
     runs-on: ubuntu-latest
@@ -25,3 +26,7 @@ jobs:
           git add drapeaux.js polices polices.css icons sw.js
           git diff --cached --quiet || git commit -m "Drapeaux, polices, icônes et mode hors ligne"
           git push
+      - name: Remettre le site en ligne
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
+        env:
+          GH_TOKEN: ${{ github.token }}
