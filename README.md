@@ -22,6 +22,7 @@ Dans l'appli : Défis > Mes questions. Une par une, ou en collant une liste :
 
 - Leçons : `questions-1.js` à `questions-8.js`. Collections, dates et airs : `collections.js` et `collections-2.js`. « Ce jour-là » : `jours.js`.
 - Dessins : `art.js` et `art-2.js` (aquarium, planches d'anatomie, costumes de saison). Constellations : `ciel.js`.
+- Jeu : `app.js` (progression et réglages), `ecrans.js` (pages), `jeu.js` (parties), `arcade.js` (quêtes, gardiens, mini-jeux, sons, premier lancement), `engine.js` (questions).
 - Anecdotes, zones et rangs : `tresors.js`. Tenues, phrases du poulpe, rappel et voix : `perso.js`.
 - Ajouter toujours **à la fin** des listes : la progression est rangée par position.
 - À chaque envoi sur `main`, une action GitHub refait `drapeaux.js`, `polices/`, `icons/` et `sw.js`. À la main : `cd outils && npm install && npm run preparer`.
