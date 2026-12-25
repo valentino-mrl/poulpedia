@@ -8,39 +8,40 @@ const habille=(p={})=>{const c=SECU.c.find(x=>x[0]==p.co)?.[3]||SECU.c[0][3];[OC
 const moment=(d=new Date)=>{const h=d.getHours()+d.getMinutes()/60;return h<5?'nuit':h<8.5?'aube':h<18?'jour':h<21?'soir':'nuit'};
 const MOM=[['auto','Selon l’heure'],['aube','Aube'],['jour','Plein jour'],['soir','Coucher de soleil'],['nuit','Nuit']];
 // Ce que dit Octave : la première situation qui convient gagne, puis on tourne chaque jour
-const parole=x=>{const n=x.nom?' '+x.nom:'',h=new Date().getHours(),bon=h<5?'Encore debout':h<18?'Salut':'Bonsoir';
+const parole=x=>{const n=x.nom?' '+x.nom:'',v=x.nom?', '+x.nom:'',h=new Date().getHours(),bon=h<5?'Encore debout'+(n?',':''):h<18?'Salut':'Bonsoir';
  const L=x.fresh?[[`Salut${n}, moi c’est ${x.oct} !`,`Huit bras, trois cœurs, et une passion pour les savoirs. On plonge ${x.min} minutes par jour ?`]]
- :x.fete?[[`Joyeux anniversaire${n} !`,'Un an de plus, et une année de culture en plus. J’ai sorti le chapeau.'],]
- :x.did&&x.fait>=x.cible?[[`Objectif atteint${n} !`,`${x.fait} questions aujourd’hui. Tu peux fermer l’appli la tête haute.`],[`Bien joué${n} !`,'La journée est validée. Le reste, c’est du bonus.'],[`Plein les tentacules${n} !`,'Ta mémoire fait le tri pendant la nuit. Dors bien dessus.']]
- :x.did?[[`Ta série est sauvée${n}`,`Encore ${x.cible-x.fait} questions, et l’objectif du jour est bouclé.`],[`C’est lancé${n} !`,`${x.fait} questions déjà. Il t’en reste ${x.cible-x.fait} pour l’objectif.`]]
- :x.absent>14?[[`Te revoilà${n} !`,'Ça faisait longtemps. On reprend doucement, avec ce qui a eu le temps de s’effacer.'],[`${x.oct} t’attendait${n}`,'Rien n’est perdu : une question oubliée revient plus vite que la première fois.']]
- :x.absent>1&&!x.serie?[[`On s’y remet${n} ?`,'Ta série est repartie de zéro, pas ce que tu sais.'],[`Content de te revoir${n}`,'Une seule partie, et une nouvelle série commence.']]
- :x.joker?[[`Un joker t’a sauvé${n}`,'Tu as manqué hier, mais ta série tient. Ne me refais pas ce coup deux fois.']]
- :x.serie&&x.serie%50==0?[[`${x.serie} jours${n} !`,'À ce niveau, ce n’est plus une habitude, c’est un trait de caractère.']]
+ :x.fete?[[`Joyeux anniversaire${v} !`,'Un an de plus, et une année de culture en plus. J’ai sorti le chapeau.'],]
+ :x.did&&x.fait>=x.cible?[[`Objectif atteint${v} !`,`${x.fait} questions aujourd’hui. Tu peux fermer l’appli la tête haute.`],[`Bien joué${v} !`,'La journée est validée. Le reste, c’est du bonus.'],[`Plein les tentacules${v} !`,'Ta mémoire fait le tri pendant la nuit. Dors bien dessus.']]
+ :x.did?[[`Ta série est sauvée${v}`,`Encore ${x.cible-x.fait} questions, et l’objectif du jour est bouclé.`],[`C’est lancé${v} !`,`${x.fait} questions déjà. Il t’en reste ${x.cible-x.fait} pour l’objectif.`]]
+ :x.absent>14?[[`Te revoilà${v} !`,'Ça faisait longtemps. On reprend doucement, avec ce qui a eu le temps de s’effacer.'],[`${x.oct} t’attendait${v}`,'Rien n’est perdu : une question oubliée revient plus vite que la première fois.']]
+ :x.absent>1&&!x.serie?[[`On s’y remet${v} ?`,'Ta série est repartie de zéro, pas ce que tu sais.'],[`Content de te revoir${v}`,'Une seule partie, et une nouvelle série commence.']]
+ :x.joker?[[`Un joker t’a sauvé${v}`,'Tu as manqué hier, mais ta série tient. Ne me refais pas ce coup deux fois.']]
+ :x.serie&&x.serie%50==0?[[`${x.serie} jours${v} !`,'À ce niveau, ce n’est plus une habitude, c’est un trait de caractère.']]
  :x.due>25?[[`${bon}${n} !`,`${x.due} questions commencent à s’évaporer. La séance du jour s’en occupe.`],[`${bon}${n} !`,'La marée des révisions monte. Quelques minutes, et elle redescend.']]
  :[[`${bon}${n} !`,x.faible?`Ton point à renforcer en ce moment : ${x.faible}. C’est là que tu gagneras le plus.`:'Quelques minutes, et tu remontes avec une perle de plus.'],
-  [`Prêt à plonger${n} ?`,x.fort?`Tu es redoutable en ${x.fort}. On équilibre un peu ?`:'L’eau est bonne.'],
+  [`Prêt à plonger${v} ?`,x.fort?`Tu es redoutable en ${x.fort}. On équilibre un peu ?`:'L’eau est bonne.'],
   [`${bon}${n} !`,x.serie>1?`${x.serie} jours de suite. J’ai huit bras pour applaudir.`:'Le plus dur, c’est de mettre un orteil dans l’eau.'],
-  [`On plonge${n} ?`,`${x.min} minutes. Moins qu’un café en terrasse.`],
+  [`On plonge${v} ?`,`${x.min} minutes. Moins qu’un café en terrasse.`],
   [`${bon}${n} !`,x.cap?`Ton cap : ${x.cap}. Encore ${x.reste}.`:'Choisis-toi un cap dans ton profil, je garde le compte.'],
-  [`Tiens, te voilà${n}`,'J’ai justement une question qui te résiste. Enfin, qui te résistait.'],
+  [`Tiens, te voilà${v}`,'J’ai justement une question qui te résiste. Enfin, qui te résistait.'],
   [`${bon}${n} !`,h<10?'Une question avant le café, une après. Équilibre parfait.':h<14?'Pause déjeuner ? J’ai de quoi nourrir la conversation.':h<18?'Un petit creux d’attention ? C’est l’heure idéale.':'Ce que tu apprends le soir se range pendant la nuit.']];
  return L[x.jour%L.length]};
 // Rappel quotidien : un fichier d'agenda, compris par l'iPhone, Android, Mac et Windows
 const agenda=(h,min,url)=>{const z=n=>String(n).padStart(2,'0'),d=new Date,[H,M]=h.split(':').map(Number),e=new Date(2000,0,1,H,M+min),j=`${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}`;
  return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Poulpedia//FR','BEGIN:VEVENT','UID:plongee-du-jour@poulpedia',`DTSTAMP:${j}T000000Z`,`DTSTART:${j}T${z(H)}${z(M)}00`,`DTEND:${j}T${z(e.getHours())}${z(e.getMinutes())}00`,'RRULE:FREQ=DAILY','SUMMARY:Plongée du jour',`DESCRIPTION:${url}`,`URL:${url}`,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Plongée du jour','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n')};
 /* ---------- la voix : celle de l'appareil ---------- */
+let muette=false;// vrai si l'appareil ne parle pas : le texte défile alors au rythme de la lecture
 let bouche=0;const tais=()=>{bouche++;try{speechSynthesis.cancel()}catch{}};
 const ROM={I:1,V:5,X:10,L:50};const rom=s=>[...s].reduce((a,c,i)=>a+(ROM[c]<(ROM[s[i+1]]||0)?-ROM[c]:ROM[c]),0);
 const oral=s=>String(s).replace(/<br>/g,'. ').replace(/<[^>]+>/g,' ').replace(/&#(\d+);/g,(_,n)=>String.fromCharCode(n)).replace(/av\. J\.-C\./g,'avant Jésus-Christ').replace(/\b([IVXL]+)(er|e) (siècle|République|étage|dynastie)/g,(_,r,o,w)=>rom(r)+(o=='er'?'er ':'ème ')+w).replace(/km²/g,'kilomètres carrés').replace(/m²/g,'mètres carrés').replace(/-(\d+) °C/g,'moins $1 degrés').replace(/°C/g,'degrés').replace(/\bn° ?/g,'numéro ').replace(/[«»“”|]/g,' ').replace(/\{\}|_/g,' ').replace(/…/g,'.').replace(/\s+/g,' ').trim();
 const voixFr=()=>{try{const v=speechSynthesis.getVoices();return v.find(x=>/fr[-_]FR/i.test(x.lang)&&/premium|enhanced|améliorée|natural|google/i.test(x.name))||v.find(x=>/fr[-_]FR/i.test(x.lang))||v.find(x=>/^fr/i.test(x.lang))}catch{}};
-const dire=async(t,r=1)=>{const me=bouche;for(const p of oral(t).match(/[^.!?]+[.!?]*/g)||[]){if(me!=bouche||!p.trim())continue;await new Promise(ok=>{try{const u=new SpeechSynthesisUtterance(p.trim()),v=voixFr();u.lang='fr-FR';if(v)u.voice=v;u.rate=r;const g=setTimeout(ok,20000);u.onend=u.onerror=()=>{clearTimeout(g);ok()};speechSynthesis.speak(u)}catch{ok()}})}return me==bouche};
+const dire=async(t,r=1)=>{const me=bouche;for(const p of oral(t).match(/[^.!?]+[.!?]*/g)||[]){if(me!=bouche||!p.trim())continue;await new Promise(ok=>{try{const u=new SpeechSynthesisUtterance(p.trim()),v=voixFr();u.lang='fr-FR';if(v)u.voice=v;u.rate=r;let g=setTimeout(()=>{muette=true;setTimeout(ok,p.length*55)},2500);const f=()=>{clearTimeout(g);ok()};u.onstart=()=>{muette=false;clearTimeout(g);g=setTimeout(ok,25000)};u.onend=f;u.onerror=()=>{clearTimeout(g);if(me!=bouche)return ok();muette=true;setTimeout(ok,p.length*55)};speechSynthesis.speak(u)}catch{muette=true;setTimeout(ok,p.length*55)}})}return me==bouche};
 /* ---------- pages : X est donné par app.js ---------- */
 const seg=(k,v,o)=>`<div class="sg" role="group">${o.map(([i,n])=>`<button data-pr="${k}" data-v="${i}" class="${String(v)==String(i)?'on':''}" aria-pressed="${String(v)==String(i)}">${n}</button>`).join('')}</div>`;
 const VUES={
 perso(X){const p=X.S.pr,M='janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split(' '),[am,aj]=(p.an||'').split('-').map(Number);
- const tuile=(ty,k,cur)=>[...SECU[ty],...(ty=='h'?X.T.map(t=>[t.id,CHAPO[t.id],0,null,t]):[])].map(([id,n,prix,,t])=>{const a=t?X.done(t)>=4:!prix||X.S.tn[ty+'-'+id],on=(cur||SECU[ty][0][0])==id,ok=a||!t&&X.bourse()>=prix;const s={...OC};habille({...p,[k]:id});const d=octo('ok','');Object.assign(OC,s);
-  return`<button data-tn="${ty}" data-v="${id}" data-pc="${k}" class="${on?'on':''} ${a?'':'no'}" ${ok?'':'disabled'} aria-pressed="${on}">${d}<b>${n}</b><small>${on?'Porté':a?'À toi':t?`4 leçons de ${t.n}`:prix+' perles'}</small></button>`}).join('');
+ const tuile=(ty,k,cur)=>[...SECU[ty],...(ty=='h'?X.T.map(t=>[t.id,CHAPO[t.id],0,null,t]):[])].map(([id,n,prix,,t])=>{const a=t?X.done(t)>=4:!prix||X.S.tn[ty+'-'+id]||ty=='c'&&p.cad==id,on=(cur||SECU[ty][0][0])==id,ok=a||!t&&X.bourse()>=prix;const s={...OC};habille({...p,[k]:id});const d=octo('ok','');Object.assign(OC,s);
+  return`<button data-tn="${ty}" data-v="${id}" data-pc="${k}" class="${on?'on':''} ${a?'':'no'}" ${ok||!t?'':'disabled'} aria-pressed="${on}">${d}<b>${n}</b><small>${on?'Porté':a?'À toi':t?`4 leçons de ${t.n}`:prix+' perles'}</small></button>`}).join('');
  return`<div class="in pg pe"><a class="back2" href="#profil">${I.back}Profil</a><div class="peh">${octo('ok','','live')}<div><h1>Fais-la à ton goût</h1><p>Tout se règle ici, et tout reste sur ton appareil.</p></div></div>
  <section class="sec"><h2>Toi</h2><div class="fm f2"><label>Ton prénom<input data-txt="nom" maxlength="20" value="${X.esc(p.nom||'')}" autocomplete="given-name" placeholder="Pour qu’il te parle vraiment"></label><label>Le nom de ton poulpe<input data-txt="oct" maxlength="16" value="${X.esc(p.oct||'')}" placeholder="Octave"></label>
  <label>Ton anniversaire, facultatif<span class="dd"><select data-an="j" aria-label="Jour"><option value="">Jour</option>${[...Array(31)].map((_,i)=>`<option ${aj==i+1?'selected':''}>${i+1}</option>`).join('')}</select><select data-an="m" aria-label="Mois"><option value="">Mois</option>${M.map((m,i)=>`<option value="${i+1}" ${am==i+1?'selected':''}>${m}</option>`).join('')}</select></span></label></div></section>
