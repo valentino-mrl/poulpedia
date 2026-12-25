@@ -23,7 +23,7 @@ const GEOC=[
  {id:'voi',th:'geo',n:'Voisins',d:'Qui touche qui',k:PAYS.filter(p=>p.b.filter(b=>PM[b]).length&&!['FRA','BRA','SUR','MAR','MRT','DZA','ISR','GBR','ESP','NLD','UKR','RUS'].includes(p.i)).map(p=>p.i),dirs:1,m:'voi'}];
 const EAR={id:'ore',th:'musique',n:'À l’oreille',d:'Écoute et devine',k:[...AIRS.keys(),...OREILLE.keys()].map((_,i)=>i),dirs:1,m:'ore'};
 const SKY={id:'con',th:'sciences',n:'Constellations',d:'Les vraies étoiles, à reconnaître sans les traits',k:CIEL.map((_,i)=>i),dirs:1,m:'con'},BODY={id:'ana',th:'sciences',n:'Planches d’anatomie',d:'Quelle partie du corps est allumée ?',k:ANAT.map((_,i)=>i),dirs:1,m:'ana'};
-const ALLC=[EAR,SKY,BODY,...GEOC,...COL.map(c=>({...c,k:c.r.map((_,i)=>i),dirs:2,m:'row'})),...DATES.map(c=>({...c,d:'En quelle année ?',k:c.r.map((_,i)=>i),dirs:1,m:'dat'}))];
+const ALLC=[...PHOC,EAR,SKY,BODY,...GEOC,...COL.map(c=>({...c,k:c.r.map((_,i)=>i),dirs:2,m:'row'})),...DATES.map(c=>({...c,d:'En quelle année ?',k:c.r.map((_,i)=>i),dirs:1,m:'dat'}))];
 const col=id=>ALLC.find(c=>c.id==id);
 const an=y=>y<0?`${-y} av. J.-C.`:''+y;
 let MY={};// questions de l'utilisateur
@@ -38,6 +38,7 @@ const make=id=>{const[cid,k,dir]=id.slice(1).split('.'),r=seed(id+day());
   const o=others(c.r,r,x=>x[A]!=key&&x[B]!=c.r[k][B]&&!near(x[A],key)&&!near(x[B],c.r[k][B])&&x[B]);
   const low=c.id=='per'&&!rev?key:key;q=[(rev?c.b:c.a).replace('{}',low),c.r[k][B],...o,`${a} : ${v}.`];if(!rev&&w&&c.img)q.wiki=[w,c.img]}
  else if(c.m=='ore'){if(k<AIRS.length){const[t,w,b,m]=AIRS[k];q=['Quel est cet air ?',t,...others(AIRS,r,x=>x[0]!=t&&x[0]),`${t} : ${w}.`];q.snd=[m,b]}else{const o=OREILLE[k-AIRS.length];q=[o[0],...o.slice(1,5).filter(Boolean),o[6]];q.snd=[o[5],110]}}
+ else if(c.m=='pho'){const K=k=>CX[c.th+'.'+k.replace('_','.')],x=K(k);q=['Que montre cette photo ?',x.g,...others(c.k,r,j=>j!=k&&K(j).g!=x.g&&!near(K(j).g,x.g)&&K(j).g),x.x.split(/(?<=[.!?]) /)[0]];q.pic=figure(x.w,'Photo à reconnaître')}
  else if(c.m=='con'){const[n,w]=CIEL[k];q=['Quelle constellation est-ce ?',n,...others(CIEL,r,x=>x[0]!=n&&x[0]),`${n}. ${w}`];q.pic=ciel(k,0);q.pic2=ciel(k,1)}
  else if(c.m=='ana'){const[n,p,,w]=ANAT[k];q=['Quelle partie du corps est allumée ?',n,...others(ANAT,r,x=>x[1]==p&&x[0]!=n&&x[0]),`${n}. ${w}`];q.pic=planche(k)}
  else if(c.m=='dat'){const[y,t]=c.r[k],gap=y>=2015?[1,2,3,4]:y>1900?[2,4,7,11,15]:y>1500?[8,15,25,40]:[30,60,110,160];
@@ -59,12 +60,13 @@ const themeOf=id=>{if(id[0]=='@'||id[0]=='!'){const c=id.slice(1).split('.');con
 const game=id=>{const[ty,cid,ks]=id.slice(1).split('.'),c=col(cid),k=ks.split('-');
  if(ty=='ord')return{ty,t:'Du plus ancien au plus récent',it:mix(k.map(i=>c.r[i]),seed(id)).map(([y,t])=>({v:y,t:nb(t),s:an(y)})),e:k.map(i=>c.r[i]).sort((a,b)=>a[0]-b[0]).map(([y,t])=>`<b>${an(y)}</b> ${nb(t)}`).join('<br>')};
  if(ty=='sup')return{ty:'ord',t:'Du plus petit au plus grand pays',it:mix(k.map(i=>PM[i]),seed(id)).map(p=>({v:p.a,t:p.n,s:p.a.toLocaleString('fr-FR')+' km²'})),e:k.map(i=>PM[i]).sort((a,b)=>a.a-b.a).map(p=>`<b>${p.a.toLocaleString('fr-FR')} km²</b> ${p.n}`).join('<br>')};
+ if(c.m=='pho'){const X=k.map(i=>CX[c.th+'.'+i.replace('_','.')]);return{ty:'pai',t:'Relie chaque photo à son nom',L:mix(X.map((x,i)=>[photo(x.w,'Photo '+(i+1)),i]),seed(id)),R:mix(X.map((x,i)=>[nb(x.g),i]),seed(id+'r')),e:X.map(x=>nb(x.g)).join('<br>')}}
  const pr=k.map(i=>c.m=='row'?c.r[i].slice(0,2):[PM[i].n,PM[i].c]);return{ty:'pai',t:'Relie les paires',L:mix(pr.map((p,i)=>[nb(p[0]),i]),seed(id)),R:mix(pr.map((p,i)=>[nb(p[1]),i]),seed(id+'r')),e:pr.map(p=>`<b>${nb(p[0])}</b> ${nb(p[1])}`).join('<br>')}};
 const newGame=(c,r=Math.random)=>{
  if(c.m=='dat'){const o=[];for(const i of mix(c.k,r)){if(o.every(j=>c.r[j][0]!=c.r[i][0]&&(c.id=='dac'||Math.abs(c.r[j][0]-c.r[i][0])>2)))o.push(i);if(o.length==4)break}return`!ord.${c.id}.${o.join('-')}`}
  if(c.m=='ore')c=col('alb');if(c.m=='con')c=col('ast');if(c.m=='ana')c=col('cor');
  if(c.m=='car'||c.m=='voi'||c.m=='fla'){const o=[];for(const i of mix(PAYS.filter(p=>p.p&&p.a>2000),r)){if(o.every(j=>Math.max(PM[j].a,i.a)/Math.min(PM[j].a,i.a)>1.35))o.push(i.i);if(o.length==4)break}return`!sup.car.${o.join('-')}`}
- const o=[];for(const i of mix(c.k,r)){const v=x=>c.m=='row'?c.r[x]:[PM[x].n,PM[x].c];if(o.every(j=>v(j)[1]!=v(i)[1]&&v(j)[0]!=v(i)[0]&&!near(v(j)[1],v(i)[1])&&!near(v(j)[0],v(i)[0])))o.push(i);if(o.length==4)break}return`!pai.${c.id}.${o.join('-')}`};
+ const o=[];for(const i of mix(c.k,r)){const v=x=>c.m=='pho'?[CX[c.th+'.'+x.replace('_','.')].w,CX[c.th+'.'+x.replace('_','.')].g]:c.m=='row'?c.r[x]:[PM[x].n,PM[x].c];if(o.every(j=>v(j)[1]!=v(i)[1]&&v(j)[0]!=v(i)[0]&&!near(v(j)[1],v(i)[1])&&!near(v(j)[0],v(i)[0])))o.push(i);if(o.length==4)break}return`!pai.${c.id}.${o.join('-')}`};
 const idsOf=c=>c.k.flatMap(k=>[...Array(c.dirs).keys()].map(d=>`@${c.id}.${k}.${d}`));
 const TOTAL=T.reduce((a,t)=>a+t.L.reduce((x,l)=>x+l.q.length,0),0)+ALLC.reduce((a,c)=>a+c.k.length*c.dirs,0);
 
