@@ -2,6 +2,7 @@
 const fs=require('fs'),path=require('path'),sharp=require('sharp'),crypto=require('crypto'),vm=require('vm');
 const R=path.join(__dirname,'..'),N=path.join(__dirname,'node_modules'),at=(...x)=>path.join(R,...x);
 (async()=>{
+ if(!process.env.SANS_PHOTOS)await require('./photos.cjs')().catch(e=>console.log('Photos : '+e.message)); // sans réseau, l'appli se fabrique quand même
  const PAYS=require('world-countries'),SANS=['AFG','SYR'],D={}; // deux drapeaux changés récemment, laissés de côté
  const codes=Object.fromEntries(PAYS.filter(p=>(p.unMember||p.cca3=='VAT')&&!SANS.includes(p.cca3)).map(p=>[p.cca3,p.cca2.toLowerCase()]));
  for(const[i,c]of Object.entries(codes)){const b=await sharp(path.join(N,'flag-icons/flags/4x3',c+'.svg')).resize(200,150,{fit:'fill'}).webp({quality:70}).toBuffer();D[i]='data:image/webp;base64,'+b.toString('base64')}
