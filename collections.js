@@ -9,7 +9,7 @@ La Jeune Fille à la perle|Johannes Vermeer|La Jeune Fille à la perle
 Les Ménines|Diego Vélasquez|Les Ménines
 La Ronde de nuit|Rembrandt|La Ronde de nuit
 Impression, soleil levant|Claude Monet|Impression, soleil levant
-La Nuit étoilée|Vincent van Gogh|La Nuit étoilée
+La Nuit étoilée|Vincent van Gogh|La Nuit étoilée (1889)
 La Liberté guidant le peuple|Eugène Delacroix|La Liberté guidant le peuple
 Le Radeau de la Méduse|Théodore Géricault|Le Radeau de La Méduse
 Le Baiser, tableau doré de 1908|Gustav Klimt|Le Baiser (Klimt)
@@ -31,7 +31,7 @@ La Danse, avec sa ronde de corps rouges|Henri Matisse|
 Le Penseur|Auguste Rodin|Le Penseur
 Le Jardin des délices|Jérôme Bosch|Le Jardin des délices
 La Tour de Babel|Pieter Brueghel l’Ancien|La Tour de Babel (Brueghel)
-La Laitière|Johannes Vermeer|La Laitière (Vermeer)
+La Laitière|Johannes Vermeer|La Laitière
 L’Origine du monde|Gustave Courbet|
 Tres de mayo|Francisco de Goya|Tres de mayo
 Le Déjeuner sur l’herbe|Édouard Manet|Le Déjeuner sur l'herbe
@@ -41,16 +41,16 @@ Les Joueurs de cartes|Paul Cézanne|Les Joueurs de cartes (Cézanne)
 Les Demoiselles d’Avignon|Pablo Picasso|
 La Cène, à Milan|Léonard de Vinci|La Cène (Léonard de Vinci)
 Le Printemps, avec ses trois Grâces|Sandro Botticelli|Le Printemps (Botticelli)
-La Vocation de saint Matthieu|Le Caravage|La Vocation de saint Matthieu (Le Caravage)
+La Vocation de saint Matthieu|Le Caravage|La Vocation de saint Matthieu
 Les Noces de Cana, au Louvre|Véronèse|Les Noces de Cana (Véronèse)
 Le Verrou|Jean-Honoré Fragonard|Le Verrou (Fragonard)
 Le Tricheur à l’as de carreau|Georges de La Tour|Le Tricheur à l'as de carreau
-Le Cauchemar|Johann Heinrich Füssli|Le Cauchemar (Füssli)
+Le Cauchemar|Johann Heinrich Füssli|Le Cauchemar (Füssli, Détroit)
 Pluie, Vapeur et Vitesse|William Turner|Pluie, Vapeur et Vitesse
 Les Ambassadeurs|Hans Holbein le Jeune|Les Ambassadeurs
 L’Extase de sainte Thérèse|Le Bernin|L'Extase de sainte Thérèse
 La Petite Danseuse de quatorze ans|Edgar Degas|La Petite Danseuse de quatorze ans
-Le Berceau|Berthe Morisot|Le Berceau (Morisot)
+Le Berceau|Berthe Morisot|Le Berceau
 D’où venons-nous ? Que sommes-nous ? Où allons-nous ?|Paul Gauguin|D'où venons-nous ? Que sommes-nous ? Où allons-nous ?
 Carré blanc sur fond blanc|Kasimir Malevitch|Carré blanc sur fond blanc
 L’Homme qui marche|Alberto Giacometti|
@@ -101,7 +101,7 @@ Le Grand Zimbabwe|Zimbabwe|Grand Zimbabwe
 Le rocher de Sigirîya|Sri Lanka|Sigirîya
 La place Jemaa el-Fna|Maroc|Place Jemaa el-Fna
 Les ruines de Baalbek|Liban|Baalbek
-Le Registan de Samarcande|Ouzbékistan|Registan
+Le Registan de Samarcande|Ouzbékistan|Régistan (Samarcande)
 Le palais du Potala|Chine|Palais du Potala
 Les lignes de Nazca|Pérou|Géoglyphes de Nazca`)},
 {id:'mvt',th:'art',n:'Styles et mouvements',d:'Les reconnaître en une phrase',a:'{} : quel style est-ce ?',b:'Qu’est-ce qui définit ce style : {} ?',r:rows(`
