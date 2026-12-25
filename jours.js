@@ -203,7 +203,7 @@ window.JOURS=`
 07-19|1870|La France déclare la guerre à la Prusse.
 07-20|1969|Apollo 11 se pose sur la Lune.
 07-21|1969|À l’heure de Paris, Neil Armstrong pose le pied sur la Lune.
-07-22|1822|Naissance de Gregor Mendel, père de la génétique.
+07-22|1894|Paris-Rouen : la première compétition automobile de l’histoire.
 07-23|1952|Des officiers renversent le roi d’Égypte.
 07-24|1911|Hiram Bingham atteint le Machu Picchu.
 07-25|1909|Louis Blériot traverse la Manche en avion.
