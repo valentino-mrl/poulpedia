@@ -5,7 +5,7 @@ const lid=(t,i)=>t.id+'.'+i;
 const pl=(n,w)=>n+' '+w+(n>1?'s':'');
 
 /* ---------- progression : S = {r: remise à zéro, days:{jour:perles}, les:{leçon:étoiles}, srs:{question:[boîte,jour prévu,horodatage]}, ok: bonnes réponses} ---------- */
-const blank=()=>({r:0,days:{},les:{},srs:{},ok:0,dd:{},my:{},aq:{},ex:{},pr:{},tn:{},ca:{},jo:{},bo:{},q:{d:0,l:[],c:{},f:[0,0,0],x:0}});
+const blank=()=>({r:0,days:{},les:{},srs:{},ok:0,dd:{},my:{},aq:{},ex:{},pr:{},tn:{},ca:{},jo:{},bo:{},al:{},q:{d:0,l:[],c:{},f:[0,0,0],x:0}});
 const PREF={nom:20,oct:16,an:5,h:5,co:12,lu:12,ch:12,am:6,mo:6,cap:12,cad:12};// réglages en texte, longueur maximale
 const clean=o=>{const s=blank();if(!o)return s;s.r=+o.r||0;s.ok=+o.ok||0;
  for(const k in o.days)if(+k)s.days[+k]=+o.days[k]||0;
@@ -14,8 +14,9 @@ const clean=o=>{const s=blank();if(!o)return s;s.r=+o.r||0;s.ok=+o.ok||0;
  for(const a of AQUA)if(o.aq?.[a[0]])s.aq[a[0]]=1;
  for(const t of T){const v=+o.ex?.[t.id];if(v)s.ex[t.id]=Math.min(20,v)}
  for(const k in o.my){const m=o.my[k];if(/^\w+$/.test(k)&&m)s.my[k]=m.x?{x:1}:{q:String(m.q),g:String(m.g),b:(m.b||[]).slice(0,3).map(String),e:String(m.e||''),p:String(m.p||'').slice(0,40)}}
- if(o.pr){const p=o.pr,q=s.pr;for(const k in PREF)if(p[k])q[k]=String(p[k]).slice(0,PREF[k]);for(const k of['t','min','tx','lib','ec','vi','cht'])if(isFinite(p[k])&&p[k]!=null)q[k]=+p[k];for(const g of['th','nv'])if(p[g]){q[g]={};for(const t of T)if(isFinite(p[g][t.id])&&p[g][t.id]!=null)q[g][t.id]=+p[g][t.id]}}
+ if(o.pr){const p=o.pr,q=s.pr;for(const k in PREF)if(p[k])q[k]=String(p[k]).slice(0,PREF[k]);for(const k of['t','min','tx','lib','ec','vi','cht','ph'])if(isFinite(p[k])&&p[k]!=null)q[k]=+p[k];for(const g of['th','nv'])if(p[g]){q[g]={};for(const t of T)if(isFinite(p[g][t.id])&&p[g][t.id]!=null)q[g][t.id]=+p[g][t.id]}}
  for(const k in o.tn)if(/^[clh]-\w+$/.test(k))s.tn[k]=1;
+ for(const k in o.al)if(CX[k])s.al[k]=1;
  for(const k in o.bo)if(/^\w+\.\d+$/.test(k))s.bo[k]=1;
  if(o.q&&+o.q.d&&Array.isArray(o.q.l)&&o.q.l.length==3)s.q={d:+o.q.d,l:o.q.l.map(x=>typeof x=='string'?x.split('|'):x).map(x=>[String(x[0]),+x[1]||1]),c:Object.fromEntries(Object.entries(o.q.c||{}).map(([k,v])=>[k,+v||0])),f:[0,1,2].map(i=>+o.q.f?.[i]||0),x:+o.q.x||0};
  for(const k in o.jo)if(+k)s.jo[+k]=[+o.jo[k][0]||0,+o.jo[k][1]||0];
@@ -29,7 +30,7 @@ const merge=(a,b)=>{if(a.r!=b.r)return a.r>b.r?a:b;const s=clean(a);s.ok=Math.ma
  if((b.pr.t||0)>(s.pr.t||0))s.pr=b.pr;for(const k in b.tn)s.tn[k]=1;
  for(const k in b.jo)if(!s.jo[k]||b.jo[k][0]>s.jo[k][0])s.jo[k]=b.jo[k];
  for(const k in b.ca)if(!s.ca[k]||b.ca[k][2]>s.ca[k][2])s.ca[k]=b.ca[k];
- for(const k in b.aq)s.aq[k]=1;for(const k in b.bo)s.bo[k]=1;
+ for(const k in b.aq)s.aq[k]=1;for(const k in b.bo)s.bo[k]=1;for(const k in b.al)s.al[k]=1;
  if(b.q.d>s.q.d)s.q=b.q;else if(b.q.d&&b.q.d==s.q.d){for(const k in b.q.c)s.q.c[k]=Math.max(s.q.c[k]||0,b.q.c[k]);s.q.f=s.q.f.map((x,i)=>x||b.q.f[i]);s.q.x=s.q.x||b.q.x}
 for(const k in b.ex)s.ex[k]=Math.max(s.ex[k]||0,b.ex[k]);
  for(const k in b.les)s.les[k]=Math.max(s.les[k]||0,b.les[k]);
@@ -77,7 +78,8 @@ const BADGE=[['drop','Premier plongeon','Finir une leçon','#ff6b52',()=>Object.
  ['moon','Cent jours sous les mers','100 jours d’affilée','#6a4bd6',()=>best()>=100],['heart','Une année entière','365 jours d’affilée','#ff6b52',()=>best()>=365],['brain','Mille sabords','1 000 bonnes réponses','#ff9d3a',()=>S.ok>=1000],['star','Défi relevé','10 défis du jour','#2468c4',()=>Object.keys(S.dd).length>=10],['flag','Tour du monde','100 capitales réussies','#157a4a',()=>new Set(Object.keys(S.srs).filter(k=>k.startsWith('@cap')&&S.srs[k][0]).map(k=>k.split('.')[1])).size>=100],['octo','Collectionneur','Une collection complète','#c9307f',()=>ALLC.some(c=>got(c)==c.k.length)],
  ['drop','Premier habitant','Adopter un animal','#18a9b2',()=>Object.keys(S.aq).length>0],['octo','Aquarium complet','Les '+AQUA.length+' habitants réunis','#2468c4',()=>Object.keys(S.aq).length>=AQUA.length],['flag','Diplômé','Réussir un examen','#a8580f',()=>Object.values(S.ex).some(n=>n>=10)],['star','Major de promo','16 sur 20 aux neuf examens','#6a4bd6',()=>T.every(t=>S.ex[t.id]>=16)],['brain','Mémoire d’éléphant de mer','500 questions bien ancrées','#157a4a',()=>Object.values(S.srs).filter(x=>x[0]>=3).length>=500],['heart','Encyclopédie à tentacules','5 000 bonnes réponses','#cf3340',()=>S.ok>=5000],
  ['heart','Carnet garni','20 questions gardées','#c9307f',()=>Object.values(S.ca).filter(c=>c[0]&1).length>=20],['octo','Élégance à huit bras','5 éléments de garde-robe','#8f2fa8',()=>Object.keys(S.tn).length>=5],['flag','Droit au but','Objectif du jour atteint 20 fois','#2468c4',()=>Object.values(S.jo).filter(j=>j[0]>=cible()).length>=20],
- ['octo','Dompteur','Battre un gardien','#cf3340',()=>Object.keys(S.bo).length>0],['heart','Terreur des profondeurs','Battre 20 gardiens','#22303a',()=>Object.keys(S.bo).length>=20]];
+ ['octo','Dompteur','Battre un gardien','#cf3340',()=>Object.keys(S.bo).length>0],['heart','Terreur des profondeurs','Battre 20 gardiens','#22303a',()=>Object.keys(S.bo).length>=20],
+ ['loupe','Curieux','Lire 15 fois « Pour comprendre »','#0b7f8c',()=>Object.keys(S.al).length>=15],['book','Album bien rempli','Garder 150 photos dans l’album','#8a2ba6',()=>Object.keys(S.al).length>=150]];
 
 /* ---------- sons ---------- */
 let ac;const snd=(...n)=>{if(ls('poulpedia-muet')=='1')return;if(n[1]==180)navigator.vibrate?.(60);try{ac??=new AudioContext;ac.resume();n.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.1;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.14,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.24)})}catch{}};
