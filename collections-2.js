@@ -312,7 +312,7 @@ Le Centre Pompidou|Renzo Piano et Richard Rogers|
 La pyramide du Louvre|Ieoh Ming Pei|
 L’opéra Garnier, à Paris|Charles Garnier|Opéra Garnier
 La casa Batlló, à Barcelone|Antoni Gaudí|Casa Batlló
-Le pavillon de Barcelone|Ludwig Mies van der Rohe|Pavillon allemand de l'Exposition internationale de Barcelone de 1929
+Le pavillon de Barcelone|Ludwig Mies van der Rohe|Pavillon allemand de Barcelone
 Le bâtiment du Bauhaus, à Dessau|Walter Gropius|
 Le congrès national de Brasilia|Oscar Niemeyer|
 Le musée juif de Berlin|Daniel Libeskind|
