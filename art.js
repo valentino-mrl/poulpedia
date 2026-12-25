@@ -48,6 +48,7 @@ const ICON={
  eco:svg('100 100','<path d="M12 64v14c0 7 13 12 28 12s28-5 28-12V64z" fill="#eba91c"/><ellipse cx="40" cy="64" rx="28" ry="12" fill="#ffca3a"/><path d="M12 48v10c0 7 13 12 28 12s28-5 28-12V48z" fill="#eba91c"/><ellipse cx="40" cy="48" rx="28" ry="12" fill="#ffca3a"/><path d="M28 30l20-12 12 10 24-20" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M70 6h18v18" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>','ic')};
 const I={
  play:svg('24 24','<path d="M6 3l15 9-15 9z" fill="currentColor"/>'),
+ fish:svg('24 24','<path d="M3 12q8-9 16-1l4-5v12l-4-5q-8 8-16-1z" fill="#ff9d3a"/><circle cx="8" cy="11" r="1.600" fill="#0f2f3d"/>'),
  bolt:svg('24 24','<path d="M14 1L4 14h7l-2 9 11-14h-7z" fill="#ff6b52"/>'),
  joker:svg('24 24','<path d="M12 2l9 3v7c0 6-5 9-9 10-4-1-9-4-9-10V5z" fill="#2f9be0"/><path d="M8 12l3 3 5-6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'),
  flame:svg('24 24','<path d="M12 1c1 5 7 7 7 14a7 7 0 01-14 0c0-4 2-5 3-8 2 1 2 3 2 4 2-2 3-6 2-10z" fill="#ff6b52"/><path d="M12 12c1 2 3 3 3 6a3 3 0 01-6 0c0-3 2-4 3-6z" fill="#ffca3a"/>'),

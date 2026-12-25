@@ -22,16 +22,22 @@
 <script src="questions-4.js"></script>
 <script src="questions-5.js"></script>
 <script src="questions-6.js"></script>
+<script src="questions-7.js"></script>
+<script src="questions-8.js"></script>
 <script src="collections.js"></script>
+<script src="collections-2.js"></script>
+<script src="jours.js"></script>
+<script src="ciel.js"></script>
 <script src="drapeaux.js"></script>
 <script src="pays-1.js"></script>
 <script src="pays-2.js"></script>
 <script src="pays-3.js"></script>
-<script src="engine.js"></script>
 <script src="art.js"></script>
+<script src="art-2.js"></script>
+<script src="engine.js"></script>
 <script src="app.js"></script>
 <script>
-if('serviceWorker' in navigator&&location.protocol!='file:')navigator.serviceWorker.register('sw.js');
+if('serviceWorker' in navigator&&location.protocol!='file:'){const deja=navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(deja&&document.querySelector('#play').hidden)location.reload()});navigator.serviceWorker.register('sw.js')}
 navigator.storage?.persist?.();
 </script>
 </body></html>

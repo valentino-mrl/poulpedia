@@ -20,13 +20,14 @@ Dans l'appli : Défis > Mes questions. Une par une, ou en collant une liste :
 
 ## Modifier le code
 
-- Leçons : `questions-1.js` à `questions-6.js`. Collections, dates et airs : `collections.js`.
+- Leçons : `questions-1.js` à `questions-8.js`. Collections, dates et airs : `collections.js` et `collections-2.js`. « Ce jour-là » : `jours.js`.
+- Dessins : `art.js` et `art-2.js` (aquarium, planches d'anatomie, costumes de saison). Constellations : `ciel.js`.
 - Ajouter toujours **à la fin** des listes : la progression est rangée par position.
 - À chaque envoi sur `main`, une action GitHub refait `drapeaux.js`, `polices/`, `icons/` et `sw.js`. À la main : `cd outils && npm install && npm run preparer`.
 
 ## Crédits
 
-Pays : world-countries (ODbL). Drapeaux : flag-icons (MIT). Carte : Natural Earth, via world-atlas. Polices : Baloo 2 et Figtree (OFL). Photos : Wikipédia, chargées au moment de jouer.
+Pays : world-countries (ODbL). Drapeaux : flag-icons (MIT). Carte : Natural Earth, via world-atlas. Étoiles : d3-celestial, Olaf Frohn (BSD). Polices : Baloo 2 et Figtree (OFL). Photos : Wikipédia, chargées au moment de jouer.
 
 ## Droits
 
