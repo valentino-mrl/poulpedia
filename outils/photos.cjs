@@ -5,13 +5,13 @@ const R=path.join(__dirname,'..'),at=(...x)=>path.join(R,...x),UA='Poulpedia/1.0
 const attends=ms=>new Promise(r=>setTimeout(r,ms));
 const prends=async(u,json=true)=>{for(let i=0;i<5;i++){try{const r=await fetch(u,{headers:{'User-Agent':UA,'Api-User-Agent':UA}});if(r.ok)return json?await r.json():Buffer.from(await r.arrayBuffer());if(r.status==404)return null;await attends(+r.headers.get('retry-after')*1000||2000*(i+1))}catch{await attends(2000*(i+1))}}return null};
 const api=(h,o)=>prends(`https://${h}/w/api.php?`+new URLSearchParams({action:'query',format:'json',formatversion:'2',origin:'*',...o}));
-const LIBRE=/^(cc0|cc[ -]by|public domain|domaine public|pd\b|no restrictions|attribution|gfdl|fal\b|free art|licence ouverte|open government|ogl|gpl|lgpl|mit\b|bsd|copyrighted free use|kogl|etalab|godl|govt)/i;
+const LIBRE=/^(cc0|cc[ -]by|public domain|domaine public|pd\b|no restrictions|attribution|gfdl|fal\b|free art|european parliament|licence ouverte|open government|ogl|gpl|lgpl|mit\b|bsd|copyrighted free use|kogl|etalab|godl|govt)/i;
 const texte=h=>String(h||'').replace(/<style[\s\S]*?<\/style>|<[^>]+>/g,' ').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#0?39;/g,'’').replace(/&nbsp;|&#160;/g,' ').replace(/\s+/g,' ').trim();
 module.exports=async()=>{
  const c={};c.window=c;vm.createContext(c);
  for(const f of fs.readdirSync(R).filter(f=>/^(contexte-\d|collections(-\d)?)\.js$/.test(f)).sort((x,y)=>x.localeCompare(y)).sort((x,y)=>(y=='collections.js')-(x=='collections.js')))vm.runInContext(fs.readFileSync(at(f),'utf8'),c);
  const veut={}; // clé -> titres à essayer
- for(const t in c.CTX||{})for(const l of c.CTX[t].trim().split('\n')){const x=l.split('|')[1];if(x)veut[x.split(';')[0]]=x.split(';')}
+ for(const t in c.CTX||{})for(const l of c.CTX[t].trim().split('\n')){const x=l.split('|')[1];if(x)veut[x.split(';')[0]]=x.split(';').sort((a,b)=>/^fichier:/.test(b)-/^fichier:/.test(a))}
  for(const k of c.COL||[])if(k.img)for(const r of k.r)if(r[2])veut[r[2]]??=[r[2]]; // œuvres et monuments à reconnaître
  let a={};if(fs.existsSync(at('credits.js'))){const v={};v.window=v;vm.createContext(v);vm.runInContext(fs.readFileSync(at('credits.js'),'utf8'),v);a=JSON.parse(JSON.stringify(v.PHOTOS||{}))}
  fs.mkdirSync(at('photos'),{recursive:true});
