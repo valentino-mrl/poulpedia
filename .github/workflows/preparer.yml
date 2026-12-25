@@ -24,7 +24,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add drapeaux.js polices polices.css icons sw.js
-          git diff --cached --quiet || git commit -m "Drapeaux, polices, icônes et mode hors ligne"
+          git add -A photos credits.js outils/photos-rapport.txt || true
+          git diff --cached --quiet || git commit -m "Photos, drapeaux, polices, icônes et mode hors ligne"
           git push
       - name: Remettre le site en ligne
         run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
