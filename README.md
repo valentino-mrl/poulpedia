@@ -10,7 +10,7 @@ La culture générale, une plongée par jour. Appli web installable, qui marche 
 - **Android** : ouvrir l'adresse dans Chrome, menu, « Installer l'application ».
 - **Ordinateur** : icône d'installation dans la barre d'adresse de Chrome ou Edge. Safari : Fichier, « Ajouter au Dock ».
 
-La progression reste dans l'appareil. Profil > Sauvegarde permet de la copier vers un autre.
+La progression, le prénom, les réglages et le carnet restent dans l'appareil. Profil > Sauvegarde permet de la copier vers un autre.
 
 ## Ajouter des questions
 
@@ -22,6 +22,7 @@ Dans l'appli : Défis > Mes questions. Une par une, ou en collant une liste :
 
 - Leçons : `questions-1.js` à `questions-8.js`. Collections, dates et airs : `collections.js` et `collections-2.js`. « Ce jour-là » : `jours.js`.
 - Dessins : `art.js` et `art-2.js` (aquarium, planches d'anatomie, costumes de saison). Constellations : `ciel.js`.
+- Anecdotes, zones et rangs : `tresors.js`. Tenues, phrases du poulpe, rappel et voix : `perso.js`.
 - Ajouter toujours **à la fin** des listes : la progression est rangée par position.
 - À chaque envoi sur `main`, une action GitHub refait `drapeaux.js`, `polices/`, `icons/` et `sw.js`. À la main : `cd outils && npm install && npm run preparer`.
 

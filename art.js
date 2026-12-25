@@ -13,8 +13,15 @@ const HAT={
  sciences:`<path d="M222-6l22-28" stroke="#d5e6e8" stroke-width="8" stroke-linecap="round"/><circle cx="246" cy="-36" r="10" fill="#ffca3a"/><circle cx="150" cy="88" r="112" fill="#bff1ff" opacity=".12"/><circle cx="150" cy="88" r="112" fill="none" stroke="#fff" stroke-width="12"/><path d="M62 72q10-46 52-62" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".9"/><path d="M78 178q72 40 144 0l8 20q-80 42-160 0z" fill="#fff"/><path d="M150 208v14" stroke="#ff6b52" stroke-width="0"/><circle cx="126" cy="207" r="6" fill="#2f9be0"/><circle cx="150" cy="210" r="6" fill="#ffca3a"/><circle cx="174" cy="207" r="6" fill="#41b96b"/>`,
  art:`<path d="M58 34Q50-20 128-32t124 20q26 40-22 52-86-22-150 10-20 4-22-16z" fill="#2b2350"/><path d="M206-26q36 6 46 14 26 40-22 52-24-6-46-7 32-24 22-59z" fill="#1b1538"/><path d="M146-30q-2-14 8-18" stroke="#2b2350" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M80 50Q144 18 230 40l-2 12Q146 32 82 62z" fill="#ffca3a"/>`,
  eco:`<path d="M92-46q58-10 116 0l-6 78H98z" fill="#1d3b34"/><path d="M178-50q18 0 30 4l-6 78h-32z" fill="#11271f"/><path d="M97 8q53 12 106 0l-2 24H99z" fill="#ffca3a"/><ellipse cx="150" cy="36" rx="88" ry="17" fill="#1d3b34"/><path d="M99 26q51 12 102 0v6q-51 14-102 0z" fill="#eba91c"/>`};
+// Tenue d'Octave : a corps, b ombre, h reflet, j joues, l lunettes, c chapeau
+const OC={a:'#ff6b52',b:'#dd4a33',h:'#ffb3a2',j:'#ff9d8a',l:'rondes',c:''};
+const GLASS={rondes:'<g fill="none" stroke="#ffca3a" stroke-width="6"><circle cx="118" cy="101" r="29"/><circle cx="182" cy="101" r="29"/><path d="M147 99q3-4 6 0"/></g>',aucune:'',
+ soleil:'<path d="M84 80h62q4 42-28 44-32-2-34-44zM154 80h62q-2 42-34 44-32-2-28-44z" fill="#22303a"/><path d="M80 82h140" stroke="#22303a" stroke-width="8" stroke-linecap="round"/><path d="M96 88h16l-12 22zM166 88h16l-12 22z" fill="#fff" opacity=".35"/>',
+ etoiles:'<g fill="none" stroke="#ffca3a" stroke-width="6" stroke-linejoin="round"><path d="M118 62l11 25 27 3-20 18 6 27-24-14-24 14 6-27-20-18 27-3z"/><path d="M182 62l11 25 27 3-20 18 6 27-24-14-24 14 6-27-20-18 27-3z"/></g>',
+ coeur:'<g fill="none" stroke="#ff4f8b" stroke-width="7" stroke-linejoin="round"><path d="M118 134q-34-22-34-44 0-18 17-18 12 0 17 12 5-12 17-12 13 0 14 18 0 22-31 44zM182 134q-31-22-31-44 1-18 14-18 12 0 17 12 5-12 17-12 17 0 17 18 0 22-34 44z"/></g>',
+ monocle:'<circle cx="182" cy="101" r="30" fill="#fff" fill-opacity=".18" stroke="#ffca3a" stroke-width="7"/><path d="M208 118q14 30 4 62" fill="none" stroke="#ffca3a" stroke-width="4"/>'};
 const octo=(m='ok',hat='',live='')=>{
- const arm=(d,c='#ff6b52')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="25" stroke-linecap="round"/>`;
+ hat=hat||OC.c;const arm=(d,c=OC.a)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="25" stroke-linecap="round"/>`;
  const up=m=='yes';
  const eye=x=>m=='zen'?`<path d="M${x-17} 100q17 15 34 0" fill="none" stroke="#3b1020" stroke-width="7" stroke-linecap="round"/>`:
   up?`<path d="M${x-17} 107q17-27 34 0" fill="none" stroke="#3b1020" stroke-width="8" stroke-linecap="round"/>`:
@@ -24,15 +31,15 @@ const octo=(m='ok',hat='',live='')=>{
  const box=hat?'0 -52 300 322':'0 0 300 270';
  return `<svg viewBox="${box}" class="octo ${live}" aria-hidden="true">`+(
  `<ellipse cx="150" cy="256" rx="112" ry="9" fill="#03303a" opacity=".22"/>`+
- arm('M108 170q-8 56-52 50-30-6-20-30','#dd4a33')+arm('M192 170q8 56 52 50 30-6 20-30','#dd4a33')+
+ arm('M108 170q-8 56-52 50-30-6-20-30',OC.b)+arm('M192 170q8 56 52 50 30-6 20-30',OC.b)+
  (up?arm('M88 158q-54 4-58-44-1-26 20-24')+arm('M212 158q54 4 58-44 1-26-20-24'):arm('M88 160q-50 12-60-22-4-24 16-22')+arm('M212 160q46 14 60-12'))+
  arm('M122 176q-2 66-42 66')+arm('M178 176q2 66 42 66')+arm('M140 180q2 58-14 64')+arm('M160 180q-2 58 14 64')+
- `<path d="M150 14c56 0 86 40 86 84 0 28-16 44-18 66-2 24-30 36-68 36s-66-12-68-36c-2-22-18-38-18-66 0-44 30-84 86-84z" fill="#ff6b52"/>
- <path d="M196 30c26 16 40 42 40 68 0 28-16 44-18 66-2 24-30 36-68 36 34-14 48-34 52-62 6-40 14-66-6-108z" fill="#dd4a33" opacity=".55"/>
- <path d="M92 66q14-30 44-34" fill="none" stroke="#ffb3a2" stroke-width="11" stroke-linecap="round"/>
- <circle cx="96" cy="132" r="12" fill="#ff9d8a"/><circle cx="204" cy="132" r="12" fill="#ff9d8a"/>`+`<g class="eyes">${eye(118)+eye(182)}</g>`+mouth+
+ `<path d="M150 14c56 0 86 40 86 84 0 28-16 44-18 66-2 24-30 36-68 36s-66-12-68-36c-2-22-18-38-18-66 0-44 30-84 86-84z" fill="${OC.a}"/>
+ <path d="M196 30c26 16 40 42 40 68 0 28-16 44-18 66-2 24-30 36-68 36 34-14 48-34 52-62 6-40 14-66-6-108z" fill="${OC.b}" opacity=".55"/>
+ <path d="M92 66q14-30 44-34" fill="none" stroke="${OC.h}" stroke-width="11" stroke-linecap="round"/>
+ <circle cx="96" cy="132" r="12" fill="${OC.j}"/><circle cx="204" cy="132" r="12" fill="${OC.j}"/>`+`<g class="eyes">${eye(118)+eye(182)}</g>`+mouth+
  // lunettes rondes d'érudit
- (m=='ok'||m=='book'?`<g fill="none" stroke="#ffca3a" stroke-width="6"><circle cx="118" cy="101" r="29"/><circle cx="182" cy="101" r="29"/><path d="M147 99q3-4 6 0"/></g>`:'')+
+ (m=='ok'||m=='book'?GLASS[OC.l]??'':'')+
  (m=='book'?`<path d="M82 178l66 12v58l-66-12z" fill="#fff"/><path d="M218 178l-66 12v58l66-12z" fill="#d9f2f1"/><path d="M80 176l68 12 4 0 68-12v64l-68 13h-4l-68-13z" fill="none" stroke="#ffca3a" stroke-width="7" stroke-linejoin="round"/><path d="M94 197l42 8m-42 7l42 8m-42 7l30 5m82-35l-42 8m42 7l-42 8" stroke="#0b7f8c" stroke-width="4" stroke-linecap="round"/>`+arm('M44 134q-6 44 34 70')+arm('M262 150q2 38-38 56'):'')+
  (up?'<path d="M40 40l5 12 12 5-12 5-5 12-5-12-12-5 12-5zM262 30l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#ffca3a"/>':'')+(HAT[hat]||''))+'</svg>'};
 const ICON={
@@ -48,6 +55,10 @@ const ICON={
  eco:svg('100 100','<path d="M12 64v14c0 7 13 12 28 12s28-5 28-12V64z" fill="#eba91c"/><ellipse cx="40" cy="64" rx="28" ry="12" fill="#ffca3a"/><path d="M12 48v10c0 7 13 12 28 12s28-5 28-12V48z" fill="#eba91c"/><ellipse cx="40" cy="48" rx="28" ry="12" fill="#ffca3a"/><path d="M28 30l20-12 12 10 24-20" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M70 6h18v18" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>','ic')};
 const I={
  play:svg('24 24','<path d="M6 3l15 9-15 9z" fill="currentColor"/>'),
+ heart:svg('24 24','<path d="M12 21C2 14 2 9 2 7.500 2 4.500 4.500 2.500 7 2.500c2.300 0 4 1.300 5 3.300 1-2 2.700-3.300 5-3.300 2.500 0 5 2 5 5C22 9 22 14 12 21z" fill="currentColor"/>'),
+ note:svg('24 24','<path d="M4 20l1-5L16 4l4 4L9 19z" fill="currentColor"/>'),
+ loupe:svg('24 24','<circle cx="10" cy="10" r="6.500" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="3.500" stroke-linecap="round"/>'),
+ voix:svg('24 24','<path d="M3 9h4l6-5v16l-6-5H3z" fill="currentColor"/><path d="M16 8q3 4 0 8M19 5q5 7 0 14" stroke="currentColor" stroke-width="2.500" fill="none" stroke-linecap="round"/>'),
  fish:svg('24 24','<path d="M3 12q8-9 16-1l4-5v12l-4-5q-8 8-16-1z" fill="#ff9d3a"/><circle cx="8" cy="11" r="1.600" fill="#0f2f3d"/>'),
  bolt:svg('24 24','<path d="M14 1L4 14h7l-2 9 11-14h-7z" fill="#ff6b52"/>'),
  joker:svg('24 24','<path d="M12 2l9 3v7c0 6-5 9-9 10-4-1-9-4-9-10V5z" fill="#2f9be0"/><path d="M8 12l3 3 5-6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'),

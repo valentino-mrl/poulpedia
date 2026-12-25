@@ -65,6 +65,12 @@ Object.assign(HAT,{
  citrouille:`<path d="M150-20q-4-20 12-26" stroke="#3f7a2f" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M84 42Q70-6 112-18q38-12 76 0 42 12 28 60-66 18-132 0z" fill="#ff8a2f"/><path d="M118-18q-16 30-6 68M150-22v74M182-18q16 30 6 68" stroke="#d9661a" stroke-width="5" fill="none"/>`,
  ete:`<path d="M96 40q0-60 54-60t54 60z" fill="#f0d48a"/><ellipse cx="150" cy="42" rx="112" ry="16" fill="#f0d48a"/><path d="M96 34q54 14 108 0v8q-54 14-108 0z" fill="#ff6b52"/><path d="M112-2q38-14 76 0M104 14q46-14 92 0" stroke="#d9b45a" stroke-width="4" fill="none"/>`,
  fete:`<g transform="translate(0 16)"><path d="M150-50l46 96q-46 14-92 0z" fill="#6a4bd6"/><path d="M150-50l46 96q-20 6-44 7z" fill="#442b9b"/><g fill="#ffca3a"><circle cx="150" cy="-52" r="12"/><circle cx="136" cy="6" r="6"/><circle cx="162" cy="26" r="6"/><circle cx="124" cy="34" r="5"/></g></g>`});
+Object.assign(HAT,{
+ casquette:`<path d="M82 52Q84-14 150-16t68 68q-68 16-136 0z" fill="#2468c4"/><path d="M150-16q66 2 68 68l-32 6q6-50-36-74z" fill="#16468a"/><path d="M190 42q56 0 76 22-34 12-88 0z" fill="#16468a"/><circle cx="150" cy="-17" r="8" fill="#ffca3a"/>`,
+ bonnet:`<path d="M78 54Q76-20 150-22t72 76z" fill="#41b96b"/><path d="M97 6h106M87 26h126" stroke="#fff" stroke-width="7" opacity=".85"/><rect x="68" y="38" width="164" height="30" rx="14" fill="#2b8f4f"/><circle cx="150" cy="-28" r="18" fill="#fff"/>`,
+ pirate:`<path d="M50 48Q74-34 150-38t100 86q-46-22-100-22T50 48z" fill="#22303a"/><path d="M66 40q84-28 168 0" stroke="#ffca3a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M130 14l40 12M170 14l-40 12" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="150" cy="-6" r="15" fill="#fff"/><circle cx="144" cy="-7" r="4" fill="#22303a"/><circle cx="156" cy="-7" r="4" fill="#22303a"/>`,
+ couronne:`<path d="M86 52l-10-66 42 32 32-50 32 50 42-32-10 66q-64 16-128 0z" fill="#ffca3a"/><path d="M85 38q65 18 130 0l-2 16q-63 16-126 0z" fill="#eba91c"/><circle cx="150" cy="47" r="7" fill="#cf3340"/><circle cx="112" cy="44" r="5" fill="#2468c4"/><circle cx="188" cy="44" r="5" fill="#2468c4"/>`,
+ noeud:`<path d="M150 24q-44-30-52-4t52 14q44 16 52-14t-52 4z" fill="#c9307f"/><circle cx="150" cy="27" r="11" fill="#8d1a56"/>`});
 const saison=(d=new Date)=>{const m=d.getMonth()+1,j=d.getDate();return m==12&&j>9&&j<31?'noel':(m==12&&j==31)||(m==1&&j<3)?'fete':m==10&&j>23?'citrouille':m==7||m==8?'ete':''};
 // Paysages des zones 9 et 10
 FLOOR.push('#02060f','#2a6f8f');
